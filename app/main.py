@@ -19,7 +19,7 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
-DATA_FILE = Path("data.json").resolve().parent.parent / "data.json"
+DATA_FILE = Path("./data.json").resolve().parent / "data.json"
 
 def load_data():
     with open(DATA_FILE, "r", encoding="utf-8") as file:
