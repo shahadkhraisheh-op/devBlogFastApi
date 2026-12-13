@@ -1,0 +1,106 @@
+{
+    "posts": [
+        {
+            "id": 10,
+            "title": "uuu",
+            "body": "uuu",
+            "category": "Performance",
+            "authorId": 3,
+            "coverImage": "https://picsum.photos/seed/devblog-10/800/450",
+            "createdAt": "2026-12-13T14:43:12.218057+00:00"
+        },
+        {
+            "id": 9,
+            "title": "llllll",
+            "body": "lllllll",
+            "category": "TypeScript",
+            "authorId": 2,
+            "coverImage": "https://picsum.photos/seed/devblog-9/800/450",
+            "createdAt": "2026-12-13T14:19:18.950207+00:00"
+        },
+        {
+            "id": 8,
+            "title": "ssssss",
+            "body": "fffffffffffffffffffff",
+            "category": "React",
+            "authorId": 1,
+            "coverImage": "https://picsum.photos/seed/devblog-8/800/450",
+            "createdAt": "2026-12-13T14:17:58.637015+00:00"
+        },
+        {
+            "id": 7,
+            "title": "string",
+            "body": "string",
+            "category": "CSS",
+            "authorId": 1,
+            "coverImage": "string",
+            "createdAt": "2026-12-13T14:02:32.456887+00:00"
+        },
+        {
+            "id": 4,
+            "title": "Why I switched to CSS Grid",
+            "category": "CSS",
+            "authorId": 1,
+            "createdAt": "2026-12-14T09:00:00Z",
+            "coverImage": "https://picsum.photos/seed/devblog-1/800/450",
+            "body": "For years I built every layout with flexbox."
+        },
+        {
+            "id": 2,
+            "title": "A beginner's guide to Server Components",
+            "category": "React",
+            "authorId": 2,
+            "createdAt": "2026-12-12T09:00:00Z",
+            "coverImage": "https://picsum.photos/seed/devblog-2/800/450",
+            "body": "Server Components changed how I think about React."
+        },
+        {
+            "id": 5,
+            "title": "Learning FastAPI",
+            "body": "This is my first FastAPI blog post.",
+            "category": "React",
+            "authorId": 1,
+            "coverImage": "https://picsum.photos/seed/devblog-19/800/450",
+            "createdAt": "2026-12-13T12:25:11.546808+00:00"
+        },
+        {
+            "id": 6,
+            "title": "Learning FastAPI",
+            "body": "This is my first FastAPI blog post.",
+            "category": "React",
+            "authorId": 1,
+            "coverImage": "https://picsum.photos/seed/devblog-19/800/450",
+            "createdAt": "2026-12-13T12:25:12.779160+00:00"
+        }
+    ],
+    "Authors": [
+        {
+            "id": 1,
+            "name": "Emily Johnson",
+            "role": "Frontend developer"
+        },
+        {
+            "id": 2,
+            "name": "Michael Williams",
+            "role": "Full-stack developer"
+        },
+        {
+            "id": 3,
+            "name": "Sophia Brown",
+            "role": "QA engineer"
+        },
+        {
+            "id": 4,
+            "name": "James Davis",
+            "role": "Tech lead"
+        }
+    ],
+    "categories": [
+        "CSS",
+        "React",
+        "Testing",
+        "TypeScript",
+        "Performance",
+        "Career"
+    ]
+}
