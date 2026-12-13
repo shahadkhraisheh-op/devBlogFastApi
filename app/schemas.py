@@ -2,7 +2,6 @@ from datetime import datetime
 from typing import Literal
 from pydantic import BaseModel, Field
 
-
 Category = Literal[
     "CSS",
     "React",
@@ -12,12 +11,10 @@ Category = Literal[
     "Career"
 ]
 
-
 class Author(BaseModel):
     id: int
     name: str
     role: str
-
 
 class PostCreate(BaseModel):
     title: str = Field(min_length=3, max_length=120)
@@ -30,11 +27,9 @@ class PostCreate(BaseModel):
         alias="coverImage"
     )
 
-
 class PostRead(PostCreate):
     id: int
     created_at: datetime = Field(alias="createdAt")
-
 
 class PostPage(BaseModel):
     items: list[PostRead]
