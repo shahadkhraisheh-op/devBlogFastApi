@@ -1,25 +1,35 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routes import (get_routes,post_routes,put_routes,delete_routes)
-app = FastAPI(
-    title="DevBlog API",
-    version="1.0.0",
-    lifespan=lifespan
+
+from app.routes import (
+    get_routes,
+    post_routes,
+    put_routes,
+    delete_routes
 )
+
+
+app = FastAPI(title="DevBlog API")
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",
-        "http://127.0.0.1:3000",
+        "http://127.0.0.1:3000"
     ],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
 )
+
 
 app.include_router(get_routes.router)
 app.include_router(post_routes.router)
 app.include_router(put_routes.router)
 app.include_router(delete_routes.router)
+
+
 @app.get("/")
-def home():
-    return {"message": "Welcome to DevBlog API"}
+def root():
+    return {"message": "DevBlog API is running"}

@@ -19,27 +19,36 @@ def get_post_by_id(db: Session, post_id: int):
     return db.get(Post, post_id)
 
 
-def get_all_authors(db: Session):
-    statement = select(Author).order_by(Author.id)
-
-    return db.scalars(statement).all()
-
+def get_all_authors(db:Session):
+    statement = (
+        select(
+            Author.id,
+            Author.name,
+            Author.role,
+            func.count(Post.id).label("post_count")
+        )
+        .outerjoin(Post, Author.id == Post.author_id)
+        .group_by(
+            Author.id,
+            Author.name,
+            Author.role
+        )
+        .order_by(Author.id)
+    )
+    return db.execute(statement).all()
 
 def get_author_by_id(db: Session, author_id: int):
     return db.get(Author, author_id)
-
 
 def get_all_categories(db: Session):
     statement = select(Category).order_by(Category.id)
 
     return db.scalars(statement).all()
 
-
 def get_about(db: Session):
     statement = select(About).order_by(About.id).limit(1)
 
     return db.scalars(statement).first()
-
 
 def get_filtered_posts(
     db: Session,
@@ -94,7 +103,6 @@ def get_filtered_posts(
     posts = db.scalars(statement).all()
 
     return posts, total
-
 
 def get_statistics(db: Session):
     posts_count = db.scalar(

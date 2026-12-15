@@ -39,6 +39,7 @@ class AuthorRead(BaseModel):
     id: int
     name: str
     role: str
+    post_count:int | None =0 
 
 
 class AboutStat(BaseModel):

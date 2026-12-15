@@ -47,7 +47,6 @@ def get_post(
 
     return post
 
-
 @router.get("/authors")
 def get_authors(
     db: Session = Depends(get_db)

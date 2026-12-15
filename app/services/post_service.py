@@ -57,11 +57,6 @@ def get_post_by_id_db(db: Session, post_id: int):
     return map_post(post)
 
 
-def get_authors_db(db: Session):
-    authors = orm_repository.get_all_authors(db)
-
-    return [map_author(author) for author in authors]
-
 
 def get_author_by_id_db(db: Session, author_id: int):
     author = orm_repository.get_author_by_id(db, author_id)
@@ -168,3 +163,15 @@ def create_post_db(db: Session, payload: PostCreate):
     except Exception:
         db.rollback()
         raise
+
+def get_authors_db(db :Session):
+    authors=orm_repository.get_all_authors(db)
+    return [
+        {
+            "id": author.id,
+            "name": author.name,
+            "role": author.role,
+            "postCount": author.post_count
+        }
+        for author in authors
+    ]
