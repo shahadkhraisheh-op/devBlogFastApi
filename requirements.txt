@@ -1,0 +1,7 @@
+fastapi[standard]
+pydantic
+sqlalchemy
+psycopg[binary]
+alembic
+pytest
+httpx
