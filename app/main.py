@@ -8,9 +8,7 @@ from app.routes import (
     delete_routes
 )
 
-
 app = FastAPI(title="DevBlog API")
-
 
 app.add_middleware(
     CORSMiddleware,
@@ -23,12 +21,10 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
-
 app.include_router(get_routes.router)
 app.include_router(post_routes.router)
 app.include_router(put_routes.router)
 app.include_router(delete_routes.router)
-
 
 @app.get("/")
 def root():

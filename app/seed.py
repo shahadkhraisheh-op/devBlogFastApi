@@ -6,7 +6,7 @@ from sqlalchemy import select, func, text
 from app.database import SessionLocal
 from app.models import Author, Category, Post, About
 
-DATA_FILE = Path(os.environ('DATA_FILE')).resolve().parent 
+DATA_FILE = Path(os.environ['DATA_FILE']).resolve().parent 
 
 def seed_database():
     print("Starting database seeding...")

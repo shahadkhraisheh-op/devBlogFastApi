@@ -73,40 +73,40 @@
             "createdAt": "2026-12-13T12:25:12.779160+00:00"
         },
         {
-            "id": 11,
-            "title": "wwwwww",
-            "body": "wwwwwwww",
-            "category": "CSS",
-            "authorId": 1,
-            "coverImage": null,
-            "createdAt": "2026-12-14T13:04:53.950813+00:00"
+          "id": 11,
+          "title": "wwwwww",
+          "body": "wwwwwwww",
+          "category": "CSS",
+          "authorId": 1,
+          "coverImage": "https://picsum.photos/seed/devblog-19/800/450",
+          "createdAt": "2026-12-14T13:04:53.950813+00:00"
         },
         {
-            "id": 12,
-            "title": "fffff",
-            "body": "ffff",
-            "category": "React",
-            "authorId": 3,
-            "coverImage": null,
-            "createdAt": "2026-12-14T13:25:16.347577+00:00"
+          "id": 12,
+          "title": "fffff",
+          "body": "ffff",
+          "category": "React",
+          "authorId": 3,
+          "coverImage": "https://picsum.photos/seed/devblog-19/800/450",
+          "createdAt": "2026-12-14T13:25:16.347577+00:00"
         },
         {
-            "id": 13,
-            "title": "rrr",
-            "body": "rrrr",
-            "category": "CSS",
-            "authorId": 1,
-            "coverImage": null,
-            "createdAt": "2026-12-14T13:53:16.222746+00:00"
+          "id": 13,
+          "title": "rrr",
+          "body": "rrrr",
+          "category": "CSS",
+          "authorId": 1,
+          "coverImage": "https://picsum.photos/seed/devblog-19/800/450",
+          "createdAt": "2026-12-14T13:53:16.222746+00:00"
         },
         {
-            "id": 14,
-            "title": "ggggg",
-            "body": "gggg",
-            "category": "React",
-            "authorId": 1,
-            "coverImage": null,
-            "createdAt": "2026-12-14T13:56:41.609530+00:00"
+          "id": 14,
+          "title": "ggggg",
+          "body": "gggg",
+          "category": "React",
+          "authorId": 1,
+          "coverImage": "https://picsum.photos/seed/devblog-19/800/450",
+          "createdAt": "2026-12-14T13:56:41.609530+00:00"
         }
     ],
     "authors": [
