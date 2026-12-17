@@ -1,11 +1,14 @@
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import ( APIRouter, HTTPException, Depends)
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.schemas import PostCreate, PostRead
 from app.services import post_service
+from app.core.dependencies import require_admin
 
-router = APIRouter(tags=["PUT Posts"])
-
+router = APIRouter(
+    tags=["PUT Posts"],
+    dependencies=[Depends(require_admin)]
+)
 @router.put(
     "/posts/{post_id}",
     response_model=PostRead

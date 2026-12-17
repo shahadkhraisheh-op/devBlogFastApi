@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+from app.routes import auth_routes, user_routes
 from app.routes import (
     get_routes,
     post_routes,
@@ -25,7 +25,8 @@ app.include_router(get_routes.router)
 app.include_router(post_routes.router)
 app.include_router(put_routes.router)
 app.include_router(delete_routes.router)
-
+app.include_router(auth_routes.router)
+app.include_router(user_routes.router)
 @app.get("/")
 def root():
     return {"message": "DevBlog API is running"}
