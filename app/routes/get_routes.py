@@ -3,8 +3,14 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.schemas import PostRead, PostPage, Category
 from app.services import post_service
+from app.core.dependencies import get_current_user
 
-router = APIRouter()
+router = APIRouter(
+    tags=["GET Posts"],
+    dependencies=[
+        Depends(get_current_user)
+    ]
+)
 
 @router.get("/posts", response_model=PostPage)
 def get_posts(

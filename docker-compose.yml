@@ -10,6 +10,7 @@ services:
 
     environment:
       DATABASE_URL: postgresql+psycopg://blog:blog@db:5432/blog
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
 
     volumes:
       - ./app/data:/app/app/data
@@ -31,6 +32,7 @@ services:
 
     environment:
       DATABASE_URL: postgresql+psycopg://blog:blog@db:5432/blog_test
+      JWT_SECRET_KEY: ${JWT_TEST_SECRET_KEY:?Set JWT_TEST_SECRET_KEY}
 
     depends_on:
       db:
@@ -42,12 +44,15 @@ services:
     command: >
       sh -c "alembic upgrade head &&
              alembic check &&
-             exec python -m pytest tests/test_orm_api.py -v
+             exec python -m pytest
+             tests/test_orm_api.py
+             tests/test_auth_api.py
+             -v
              -p no:cacheprovider
              --cov=app
              --cov-branch
              --cov-report=term-missing
-             --cov-report=html"
+             --cov-report=html:/app/htmlcov"
 
   db:
     image: postgres:17

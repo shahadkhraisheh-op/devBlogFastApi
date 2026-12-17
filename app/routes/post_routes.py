@@ -4,9 +4,14 @@ from sqlalchemy.exc import IntegrityError
 from app.database import get_db
 from app.schemas import PostCreate, PostRead
 from app.services import post_service
+from app.core.dependencies import require_admin
 
-router = APIRouter()
-
+router = APIRouter(
+    tags=["POST Posts"],
+    dependencies=[
+        Depends(require_admin)
+    ]
+)
 @router.post(
     "/posts",
     response_model=PostRead,
