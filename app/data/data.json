@@ -98,15 +98,6 @@
             "authorId": 1,
             "coverImage": null,
             "createdAt": "2026-12-14T13:53:16.222746+00:00"
-        },
-        {
-            "id": 14,
-            "title": "ggggg",
-            "body": "gggg",
-            "category": "React",
-            "authorId": 1,
-            "coverImage": null,
-            "createdAt": "2026-12-14T13:56:41.609530+00:00"
         }
     ],
     "authors": [

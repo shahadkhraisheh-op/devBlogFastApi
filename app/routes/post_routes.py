@@ -21,13 +21,11 @@ def create_post(
             db,
             payload
         )
-
     except post_service.InvalidPostReference as error:
         raise HTTPException(
             status_code=422,
             detail=str(error)
         ) from error
-
     except IntegrityError as error:
         raise HTTPException(
             status_code=409,

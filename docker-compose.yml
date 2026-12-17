@@ -23,6 +23,31 @@ services:
              exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
 
     restart: unless-stopped
+  
+  test:
+    build: .
+
+    profiles: ["test"]
+
+    environment:
+      DATABASE_URL: postgresql+psycopg://blog:blog@db:5432/blog_test
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    volumes:
+      - ./htmlcov:/app/htmlcov:Z
+
+    command: >
+      sh -c "alembic upgrade head &&
+             alembic check &&
+             exec python -m pytest tests/test_orm_api.py -v
+             -p no:cacheprovider
+             --cov=app
+             --cov-branch
+             --cov-report=term-missing
+             --cov-report=html"
 
   db:
     image: postgres:17

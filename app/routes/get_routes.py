@@ -1,14 +1,10 @@
-
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
-
 from app.database import get_db
 from app.schemas import PostRead, PostPage, Category
 from app.services import post_service
 
-
 router = APIRouter()
-
 
 @router.get("/posts", response_model=PostPage)
 def get_posts(
@@ -27,8 +23,6 @@ def get_posts(
         page=page,
         page_size=page_size
     )
-
-
 @router.get("/posts/{post_id}", response_model=PostRead)
 def get_post(
     post_id: int,
@@ -38,13 +32,11 @@ def get_post(
         db,
         post_id
     )
-
     if post is None:
         raise HTTPException(
             status_code=404,
             detail="Post not found"
         )
-
     return post
 
 @router.get("/authors")
@@ -52,7 +44,6 @@ def get_authors(
     db: Session = Depends(get_db)
 ):
     return post_service.get_authors_db(db)
-
 
 @router.get("/authors/{author_id}")
 def get_author(
@@ -63,15 +54,12 @@ def get_author(
         db,
         author_id
     )
-
     if author is None:
         raise HTTPException(
             status_code=404,
             detail="Author not found"
         )
-
     return author
-
 
 @router.get("/categories")
 def get_categories(
@@ -79,17 +67,14 @@ def get_categories(
 ):
     return post_service.get_categories_db(db)
 
-
 @router.get("/about")
 def get_about(
     db: Session = Depends(get_db)
 ):
     about = post_service.get_about_db(db)
-
     if about is None:
         raise HTTPException(
             status_code=404,
             detail="About information not found"
         )
-
     return about

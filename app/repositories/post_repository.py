@@ -1,8 +1,8 @@
+import os
 import json
 from pathlib import Path
 
-
-DATA_FILE = Path(__file__).resolve().parents[1] / "data" / "data.json"
+DATA_FILE = Path(os.environ["DATA_FILE"]).resolve().parents[1] 
 
 
 def load_data():
@@ -17,9 +17,7 @@ def load_posts():
 
 def save_posts(posts):
     data = load_data()
-
     data["posts"] = posts
-
     with open(DATA_FILE, "w", encoding="utf-8") as file:
         json.dump(
             data,

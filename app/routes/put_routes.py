@@ -1,4 +1,6 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
+from sqlalchemy.orm import Session
+from app.database import get_db
 from app.schemas import PostCreate, PostRead
 from app.services import post_service
 
@@ -8,14 +10,28 @@ router = APIRouter(tags=["PUT Posts"])
     "/posts/{post_id}",
     response_model=PostRead
 )
-def update_post(post_id: int, post: PostCreate):
-    updated_post = post_service.update_post(
-        post_id,
-        post
-    )
+def update_post(
+    post_id: int,
+    post: PostCreate,
+    db: Session = Depends(get_db)
+):
+    try:
+        updated_post = post_service.update_post_db(
+            db,
+            post_id,
+            post
+        )
+
+    except post_service.InvalidPostReference as error:
+        raise HTTPException(
+            status_code=422,
+            detail=str(error)
+        ) from error
+
     if updated_post is None:
         raise HTTPException(
             status_code=404,
             detail="Post not found"
         )
+
     return updated_post
