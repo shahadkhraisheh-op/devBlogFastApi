@@ -8,4 +8,4 @@ with engine.connect() as connection:
         text("SELECT current_database()")
     )
 
-    print("Connected database:", result.scalar_one())
+    print("Connected database:", result.scalar_one())# pragma: no cover

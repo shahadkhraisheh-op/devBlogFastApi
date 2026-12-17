@@ -3,11 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-
 from fastapi.testclient import TestClient
-
 from app.main import app
-
 
 def make_post(
     post_id: int,

@@ -1,0 +1,15 @@
+[run]
+source = app
+branch = True
+
+omit =
+    app/seed.py
+    app/test_connection.py
+    app/repositories/post_repository.py
+    */__init__.py
+
+[report]
+show_missing = True
+
+[html]
+directory = htmlcov

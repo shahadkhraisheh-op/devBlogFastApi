@@ -138,3 +138,85 @@ def get_authors_db(db :Session):
         }
         for author in authors
     ]
+
+
+def delete_post_db(db: Session, post_id: int):
+    try:
+        post = orm_repository.get_post_by_id(
+            db, post_id
+        )
+
+        if post is None:
+            return False
+
+        orm_repository.delete_post(db, post)
+
+        db.commit()
+
+        return True
+
+    except Exception:
+        db.rollback()
+        raise
+
+def update_post_db(
+    db: Session,
+    post_id: int,
+    payload: PostCreate
+):
+    data = payload.model_dump(
+        by_alias=True,
+        mode="json"
+    )
+
+    try:
+        post = orm_repository.get_post_by_id(
+            db, post_id
+        )
+
+        if post is None:
+            return None
+
+        author = orm_repository.get_author_by_id(
+            db, data["authorId"]
+        )
+
+        if author is None:
+            raise InvalidPostReference(
+                "Author not found"
+            )
+
+        category = orm_repository.get_category_by_name(
+            db, data["category"]
+        )
+
+        if category is None:
+            raise InvalidPostReference(
+                "Category not found"
+            )
+
+        updated_data = {
+            "title": data["title"],
+            "body": data["body"],
+            "author_id": author.id,
+            "category_id": category.id,
+            "cover_image": data.get("coverImage")
+        }
+
+        updated_post = orm_repository.update_post(
+            db,
+            post,
+            updated_data
+        )
+
+        db.expire(updated_post, ["author", "category"])
+
+        result = map_post(updated_post)
+
+        db.commit()
+
+        return result
+
+    except Exception:
+        db.rollback()
+        raise

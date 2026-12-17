@@ -103,3 +103,21 @@ def add_post(db: Session, post: Post):
     db.flush()
     db.refresh(post)
     return post
+
+def update_post(
+    db: Session,
+    post: Post,
+    payload: dict
+):
+    for key, value in payload.items():
+        setattr(post, key, value)
+
+    db.flush()
+    db.refresh(post)
+
+    return post
+
+
+def delete_post(db: Session, post: Post):
+    db.delete(post)
+    db.flush()

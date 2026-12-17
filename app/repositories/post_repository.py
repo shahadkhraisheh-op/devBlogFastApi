@@ -17,9 +17,7 @@ def load_posts():
 
 def save_posts(posts):
     data = load_data()
-
     data["posts"] = posts
-
     with open(DATA_FILE, "w", encoding="utf-8") as file:
         json.dump(
             data,
