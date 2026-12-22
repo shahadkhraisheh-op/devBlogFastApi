@@ -35,6 +35,7 @@ class PostPage(BaseModel):
     total: int
     page: int
     page_size: int
+    
 class AuthorRead(BaseModel):
     id: int
     name: str

@@ -5,20 +5,6 @@ from app.database import Base
 
 class User(Base):
     __tablename__ = "users"
-    __table_args__ = (
-        CheckConstraint(
-            "role IN ('admin', 'user')",
-            name="valid_user_role"
-        ),
-        CheckConstraint(
-            "status IN ('pending', 'approved', 'rejected')",
-            name="valid_user_status"
-        ),
-        CheckConstraint(
-            "status != 'approved' OR role IS NOT NULL",
-            name="approved_user_requires_role"
-        ),
-    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(100))

@@ -2,7 +2,12 @@ import os
 import json
 from pathlib import Path
 
-DATA_FILE = Path(os.environ["DATA_FILE"]).resolve().parents[1] 
+DATA_FILE = Path(
+    os.environ.get(
+        "DATA_FILE",
+        str(Path(__file__).resolve().parents[1] / "data" / "data.json"),
+    )
+).resolve()
 
 
 def load_data():

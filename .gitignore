@@ -1,6 +1,8 @@
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyc
+*.pyo
 
 .venv/
 venv/
@@ -9,6 +11,7 @@ env/
 .env
 .env.*
 !.env.example
+secrets/
 
 .pytest_cache/
 .mypy_cache/
@@ -16,9 +19,30 @@ env/
 .coverage
 htmlcov/
 
-# Local database backups
 /backups/
 
-# Generated logs and OS files
 *.log
 .DS_Store
+
+.git
+.gitignore
+.github/
+
+tests/
+.pytest_cache/
+htmlcov/
+.coverage
+
+backups/
+*.sql
+*.sql.gz
+
+*.md
+
+.vscode/
+.idea/
+
+scripts/
+ops/
+
+docker-compose*.yml

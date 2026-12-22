@@ -1,21 +1,25 @@
 from typing import Annotated
-
 from fastapi import (
     APIRouter,
     Depends,
     HTTPException,
     Response,
-    Path
+    Path,
+    Security
 )
-
 from sqlalchemy.orm import Session
-
 from app.database import get_db
 from app.auth_schemas import UserRead, ApproveRequest
 from app.core.dependencies import require_admin
 from app.models.users import User
 from app.repositories import user_repository
 from app.services import user_service
+from app.core.dependencies import require_admin
+from typing import Literal
+
+
+
+Role = Literal["admin", "user","author"]
 
 
 router = APIRouter(
@@ -33,7 +37,13 @@ UserId = Annotated[
 
 @router.get(
     "",
-    response_model=list[UserRead]
+    response_model=list[UserRead],
+     dependencies=[
+       Security(
+            require_admin,
+            scopes=["user:read"]
+        )
+    ]
 )
 def get_users(
     db: Session = Depends(get_db)
@@ -44,7 +54,7 @@ def get_users(
 def decide(
     db: Session,
     user_id: int,
-    role
+    role: Role
 ):
     try:
         return user_service.change_pending_status(
@@ -84,7 +94,13 @@ def approve_user(
 
 @router.patch(
     "/{user_id}/reject",
-    response_model=UserRead
+    response_model=UserRead,
+        dependencies=[
+        Security(
+            require_admin,
+            scopes=["user:reject"]
+        )
+    ]
 )
 def reject_user(
     user_id: UserId,
@@ -100,7 +116,13 @@ def reject_user(
 @router.delete(
     "/{user_id}",
     status_code=204,
-    response_class=Response
+    response_class=Response,
+        dependencies=[
+        Security(
+            require_admin,
+            scopes=["user:delete"]
+        )
+    ]
 )
 def delete_user(
     user_id: UserId,

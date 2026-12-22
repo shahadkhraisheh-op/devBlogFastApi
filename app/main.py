@@ -27,6 +27,13 @@ app.include_router(put_routes.router)
 app.include_router(delete_routes.router)
 app.include_router(auth_routes.router)
 app.include_router(user_routes.router)
+
+@app.get("/health", tags=["Health"])
+def health_check():
+
+    return {
+        "status": "healthy"
+    }
 @app.get("/")
 def root():
     return {"message": "DevBlog API is running"}

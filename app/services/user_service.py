@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from app.auth_schemas import Role, UserRead
 from app.repositories import (user_repository as repo)
-
+from app.core.permissions import get_permissions
 class UserNotFound(ValueError):
     pass
 
@@ -14,30 +14,25 @@ class UserDeletionNotAllowed(ValueError):
 def change_pending_status(
     db: Session,
     user_id: int,
-    role: Role | None
+    role: Role | None,
 ):
     try:
-        user = repo.get_user_for_update(
-            db, user_id
-        )
+        user = repo.get_user_by_id(db, user_id)
+
         if user is None:
-            raise UserNotFound(
-                "User not found"
-            )
-        if user.status != "pending":
-            raise UserConflict(
-                "Account is not pending"
-            )
-        user.role = role
-        user.status = (
-            "approved"
-            if role is not None
-            else "rejected"
-        )
-        db.flush()
-        result = UserRead.model_validate(user)
+            raise UserNotFound("User not found")
+
+        if role is None:
+            user.status = "rejected"
+        else:
+            user.role = role
+            user.status = "approved"
+
+        db.add(user)
         db.commit()
-        return result
+        db.refresh(user)
+        return user
+
     except Exception:
         db.rollback()
         raise
@@ -49,12 +44,13 @@ def delete_user_db(
 ):
     try:
         user = repo.get_user_for_update(
-            db, user_id
+            db,
+            user_id
         )
         if user is None:
             raise UserNotFound(
                 "User not found"
-           )
+            )
         if user.id == current_admin_id:
             raise UserDeletionNotAllowed(
                 "You cannot delete your own account"
@@ -63,7 +59,10 @@ def delete_user_db(
             raise UserDeletionNotAllowed(
                 "Administrator accounts are protected"
             )
-        repo.delete_user(db, user)
+        repo.delete_user(
+            db,
+            user
+        )
         db.commit()
     except Exception:
         db.rollback()

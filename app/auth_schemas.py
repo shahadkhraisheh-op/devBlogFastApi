@@ -1,7 +1,7 @@
 from typing import Literal, Annotated
 from pydantic import ( BaseModel, ConfigDict, EmailStr,Field,StringConstraints)
 
-Role = Literal["admin", "user"]
+Role = Literal["admin", "user","author"]
 Status = Literal[
     "pending",
     "approved",

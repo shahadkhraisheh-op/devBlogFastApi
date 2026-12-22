@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 from fastapi.testclient import TestClient
 from app.main import app
+from app.core.dependencies import require_admin
 
 def make_post(
     post_id: int,
@@ -89,10 +90,8 @@ class DevBlogApiTests(unittest.TestCase):
                 "page_size": 1,
             },
         )
-
     def test_large_page_is_clamped_to_last_page(self) -> None:
         response = self.client.get("/posts", params={"page": 99, "page_size": 3})
-
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["page"], 2)
         self.assertEqual(response.json()["total"], 4)
@@ -174,6 +173,9 @@ class DevBlogApiTests(unittest.TestCase):
         self.assertEqual(len(saved_data["posts"]), 4)
 
     def test_invalid_post_input_returns_validation_error(self) -> None:
+        app.dependency_overrides[require_admin] = lambda: None
+        self.addCleanup(app.dependency_overrides.pop, require_admin, None)
+
         response = self.client.post(
             "/posts",
             json={

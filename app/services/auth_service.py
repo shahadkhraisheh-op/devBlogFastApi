@@ -4,8 +4,7 @@ from app.auth_schemas import (SignupRequest, LoginRequest,  UserRead)
 from app.models.users import User
 from app.repositories import (user_repository as repo)
 from app.core.security import (hash_password,verify_password, create_access_token, TOKEN_SECONDS)
-
-
+from app.core.permissions import get_permissions
 class EmailAlreadyExists(ValueError):
     pass
 
@@ -15,9 +14,6 @@ class InvalidCredentials(ValueError):
 class AccountNotApproved(ValueError):
     pass
 
-DUMMY_HASH = hash_password(
-    "dummy-password-not-a-real-account"
-)
 def signup(
     db: Session,
     payload: SignupRequest
@@ -66,20 +62,28 @@ def login(
         db,
         str(payload.email).lower()
     )
-    valid = verify_password(
-        payload.password,
-        user.password_hash if user else DUMMY_HASH
-    )
-    if user is None or not valid:
+    if user is None:
         raise InvalidCredentials(
             "Invalid email or password"
         )
-    if (
-        user.status != "approved"
-        or user.role not in ("admin", "user")
-    ):
+    valid = verify_password(
+        payload.password,
+        user.password_hash
+    )
+    if not valid:
+        raise InvalidCredentials(
+            "Invalid email or password"
+        )
+    if user.status != "approved":
+
         raise AccountNotApproved(
-            "Your account is not approved"
+            "Account is not approved"
+        )
+
+    if not get_permissions(user.role):
+
+        raise AccountNotApproved(
+            "Account does not have a valid role"
         )
     token = create_access_token(
         user.id,

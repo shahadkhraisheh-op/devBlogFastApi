@@ -1,9 +1,13 @@
-from fastapi import ( APIRouter, HTTPException, Depends)
+from fastapi import ( APIRouter, HTTPException, Depends ,Security)
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.schemas import PostCreate, PostRead
 from app.services import post_service
 from app.core.dependencies import require_admin
+from app.core.rate_limiter import RateLimiter
+from app.core.dependencies import get_current_user
+
+
 
 router = APIRouter(
     tags=["PUT Posts"],
@@ -11,7 +15,14 @@ router = APIRouter(
 )
 @router.put(
     "/posts/{post_id}",
-    response_model=PostRead
+    response_model=PostRead,
+    dependencies=[
+        Depends(RateLimiter(requests_limit=2, time_window=60)),
+        Security(
+            get_current_user,
+            scopes=["post:update"]
+        )
+    ]
 )
 def update_post(
     post_id: int,

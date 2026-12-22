@@ -1,10 +1,14 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query,Security
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.schemas import PostRead, PostPage, Category
 from app.services import post_service
 from app.core.dependencies import get_current_user
+from app.core.rate_limiter import RateLimiter
 
+posts_limiter = Depends(
+    RateLimiter(requests_limit=5, time_window=60)
+)
 router = APIRouter(
     tags=["GET Posts"],
     dependencies=[
@@ -12,7 +16,17 @@ router = APIRouter(
     ]
 )
 
-@router.get("/posts", response_model=PostPage)
+@router.get(
+    "/posts",
+    response_model=PostPage,
+    dependencies=[
+        posts_limiter,
+        Security(
+            get_current_user,
+            scopes=["post:read"]
+        )
+    ]
+)
 def get_posts(
     db: Session = Depends(get_db),
     search: str = "",
@@ -29,7 +43,17 @@ def get_posts(
         page=page,
         page_size=page_size
     )
-@router.get("/posts/{post_id}", response_model=PostRead)
+@router.get(
+    "/posts/{post_id}",
+    response_model=PostRead,
+    dependencies=[
+        posts_limiter,
+        Security(
+            get_current_user,
+            scopes=["post:read"]
+        )
+    ]
+)
 def get_post(
     post_id: int,
     db: Session = Depends(get_db)
@@ -45,13 +69,25 @@ def get_post(
         )
     return post
 
-@router.get("/authors")
+@router.get("/authors", dependencies=[
+        posts_limiter,
+        Security(
+            get_current_user,
+            scopes=["author:read"]
+        )
+    ])
 def get_authors(
     db: Session = Depends(get_db)
 ):
     return post_service.get_authors_db(db)
 
-@router.get("/authors/{author_id}")
+@router.get("/authors/{author_id}", dependencies=[
+        posts_limiter,
+        Security(
+            get_current_user,
+            scopes=["author:read"]
+        )
+    ])
 def get_author(
     author_id: int,
     db: Session = Depends(get_db)
@@ -67,7 +103,7 @@ def get_author(
         )
     return author
 
-@router.get("/categories")
+@router.get("/categories", dependencies=[posts_limiter])
 def get_categories(
     db: Session = Depends(get_db)
 ):

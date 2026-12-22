@@ -1,7 +1,9 @@
-
 services:
   api:
-    build: .
+    build: 
+      context: .
+      target: runtime
+
     image: devblog-api:1.0
     container_name: devblog-api
 
@@ -11,9 +13,13 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://blog:blog@db:5432/blog
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
+      ALGORITHM: ${ALGORITHM:?Set ALGORITHM}
+      ISSUER: ${ISSUER:?Set ISSUER}
+      AUDIENCE: ${AUDIENCE:?Set AUDIENCE}
+      TOKEN_SECONDS: ${TOKEN_SECONDS:?Set TOKEN_SECONDS}
 
     volumes:
-      - ./app/data:/app/app/data
+      - ./app/data:/app/app/data:ro,Z
 
     depends_on:
       db:
@@ -22,23 +28,37 @@ services:
     command: >
       sh -c "alembic upgrade head &&
              exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
-
+    user: "10001:10001"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
     restart: unless-stopped
-  
-  test:
-    build: .
 
+  test:
+    build: 
+       context: .
+       target: test
+    image: devblog-test:1.0
     profiles: ["test"]
 
     environment:
       DATABASE_URL: postgresql+psycopg://blog:blog@db:5432/blog_test
       JWT_SECRET_KEY: ${JWT_TEST_SECRET_KEY:?Set JWT_TEST_SECRET_KEY}
+      ALGORITHM: ${ALGORITHM:?Set ALGORITHM}
+      ISSUER: ${ISSUER:?Set ISSUER}
+      AUDIENCE: ${AUDIENCE:?Set AUDIENCE}
+      TOKEN_SECONDS: ${TOKEN_SECONDS:?Set TOKEN_SECONDS}
 
     depends_on:
       db:
         condition: service_healthy
 
     volumes:
+      - ./tests:/app/tests:ro,Z
       - ./htmlcov:/app/htmlcov:Z
 
     command: >
@@ -53,7 +73,8 @@ services:
              --cov-branch
              --cov-report=term-missing
              --cov-report=html:/app/htmlcov"
-
+    security_opt:
+      - "no-new-privileges:true"
   db:
     image: postgres:17
     container_name: devblog-db
@@ -64,11 +85,12 @@ services:
       POSTGRES_DB: blog
 
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:5433:5432"
 
     volumes:
       - postgres_data:/var/lib/postgresql/data
-
+    security_opt:
+      - "no-new-privileges:true"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U blog -d blog"]
       interval: 5s

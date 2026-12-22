@@ -5,7 +5,7 @@ from app.auth_schemas import ( SignupRequest, LoginRequest, UserRead, TokenRespo
 from app.core.dependencies import get_current_user
 from app.services import auth_service
 from app.models.users import User
-
+from app.core.rate_limiter import RateLimiter
 router = APIRouter(
     prefix="/auth",
     tags=["Authentication"]
@@ -14,7 +14,9 @@ router = APIRouter(
 @router.post(
     "/signup",
     status_code=201,
-    response_model=UserRead
+    response_model=UserRead,
+    dependencies=[Depends(RateLimiter(requests_limit=3,time_window=60))]
+
 )
 def signup(
     payload: SignupRequest,
@@ -33,7 +35,8 @@ def signup(
 
 @router.post(
     "/login",
-    response_model=TokenResponse
+    response_model=TokenResponse,
+    dependencies=[Depends(RateLimiter(requests_limit=5,time_window=60))]
 )
 def login(
     payload: LoginRequest,
